@@ -1,38 +1,23 @@
-# sv
+# POC of Svelte `async` compiler option bug
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+## Summary
+The `async` experimental compiler option causes a client-side navigation failure on a weird edge case: When a `+layout.svelte` exists on a route, client-side navigation to another route causes futher client-side navigation to fail.
 
-## Creating a project
+Setup:
+- repo generated with `sv create`
+- `svelte.config.js` experimental `async` flag is set to `true`
+- `+layout.svelte` is present in a route (`/start` is used in this example)
 
-If you're seeing this, you've probably already done this step. Congrats!
+To reproduce:
+- start the dev server
+- open browser
+- Follow the links:
+  - `/start` -> `/dashboard` -> `/dashboard/test`
+    - URL correctly updates to `/dashboard/test`, but page does not load
 
-```sh
-# create a new project in the current directory
-npx sv create
+I've also included a working example: `/start-no-layout` -> `/dashboard` -> `/dashboard/test`
+- In this case, the navigation works because there is no `+layout.svelte` in the `/start-no-layout` route.
 
-# create a new project in my-app
-npx sv create my-app
-```
 
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Additional observations
+If `data-sveltekit-preload-data="hover"` is removed from `app.html`, the navigation works again.

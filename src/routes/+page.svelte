@@ -1,2 +1,5 @@
 <h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+
+<a href="/start">Go to /start</a>
+<br>
+<a href="/start-no-layout">Go to /start-no-layout</a>
